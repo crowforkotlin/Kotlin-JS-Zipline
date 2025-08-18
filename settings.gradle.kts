@@ -10,4 +10,6 @@ pluginManagement {
 rootProject.name = "Kotlin-Js-Zipline"
 
 include(":app")
+include(":android")
 include(":zipline")
+include(":presenters")
