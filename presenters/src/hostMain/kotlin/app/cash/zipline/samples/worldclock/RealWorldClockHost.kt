@@ -17,6 +17,6 @@ package app.cash.zipline.samples.worldclock
 
 class RealWorldClockHost : WorldClockHost {
   override fun timeZones(): List<String> {
-    TODO()
+    return listOf("123","354345837593475")
   }
 }

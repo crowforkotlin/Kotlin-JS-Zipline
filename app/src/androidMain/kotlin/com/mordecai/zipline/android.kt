@@ -16,16 +16,15 @@
 package com.mordecai.zipline
 
 import android.content.Context
+import android.util.Log
 import app.cash.zipline.loader.ManifestVerifier.Companion.NO_SIGNATURE_CHECKS
 import app.cash.zipline.loader.ZiplineLoader
 import java.util.concurrent.Executors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.asCoroutineDispatcher
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.flowOf
 import okhttp3.OkHttpClient
 
-class WorldClockAndroid(
+class AndroidLoggerZL(
   private val applicationContext: Context,
   private val scope: CoroutineScope,
 ) {
@@ -33,11 +32,8 @@ class WorldClockAndroid(
   private val ziplineDispatcher = ziplineExecutorService.asCoroutineDispatcher()
   private val okHttpClient = OkHttpClient()
 
-  val events = flowOf<WorldClockEvent>()
-  val models = MutableStateFlow(WorldClockModel(label = "..."))
-
   fun start() {
-    startWorldClockZipline(
+    startHostZipline(
       scope = scope,
       ziplineDispatcher = ziplineDispatcher,
       ziplineLoader = ZiplineLoader(
@@ -46,13 +42,17 @@ class WorldClockAndroid(
         httpClient = okHttpClient,
       ),
       manifestUrl = "http://192.168.137.1:8080/manifest.zipline.json",
-      host = RealWorldClockHost(),
-      events = events,
-      models = models,
+      host = AndroidLogger()
     )
   }
 
   fun close() {
     ziplineExecutorService.shutdown()
+  }
+}
+
+class AndroidLogger : LogService {
+  override fun log(content: String) {
+    Log.d("AndroidLogger", content)
   }
 }

@@ -22,58 +22,32 @@ import app.cash.zipline.loader.LoadResult
 import app.cash.zipline.loader.ZiplineLoader
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.launch
 
-fun startWorldClockZipline(
+fun startHostZipline(
   scope: CoroutineScope,
   ziplineDispatcher: CoroutineDispatcher,
   ziplineLoader: ZiplineLoader,
   manifestUrl: String,
-  host: WorldClockHost,
-  events: Flow<WorldClockEvent>,
-  models: MutableStateFlow<WorldClockModel>,
+  host: LogService
 ) {
-  scope.launch {
+  scope.launch(ziplineDispatcher + SupervisorJob()) {
     val loadResultFlow: Flow<LoadResult> = ziplineLoader.load(
-      applicationName = "world-clock",
+      applicationName = "Logger",
       freshnessChecker = DefaultFreshnessCheckerNotFresh,
       manifestUrlFlow = repeatFlow(manifestUrl, 500L),
-      initializer = { zipline: Zipline ->
-        zipline.bind("WorldClockHost", host)
-      },
+      initializer = { zipline: Zipline -> zipline.bind("LogService", host) },
     )
-
-    var previousJob: Job? = null
-
     loadResultFlow.collect { result ->
-      previousJob?.cancel()
-
       if (result is LoadResult.Success) {
         val zipline = result.zipline
-        val presenter = zipline.take<WorldClockPresenter>("WorldClockPresenter")
-
-        val job = launch {
-          models.emitAll(presenter.models(events))
-        }
-
-        job.invokeOnCompletion {
-          presenter.close()
-          // TODO(jwilson): make this safe.
-          // zipline.close()
-        }
-
-        previousJob = job
+        Log.d("AndroidLogger", "zipline result is $zipline")
       }
-      if (result is LoadResult.Failure) {
-        Log.e("zipline", result.exception.stackTraceToString())
-      }
+      Log.d("AndroidLogger", "zipline result is $result")
     }
   }
 }

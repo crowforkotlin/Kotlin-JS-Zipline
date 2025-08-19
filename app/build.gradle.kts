@@ -22,18 +22,12 @@ kotlin {
     sourceSets {
         val commonMain by getting {
             dependencies {
-                implementation(libs.kotlin.serialization.json)
-                implementation(libs.kotlin.serialization.core)
-                implementation(libs.kotlin.coroutine.core)
                 implementation(libs.zipline)
             }
         }
         val hostMain by creating {
             dependsOn(commonMain)
             dependencies {
-                implementation(libs.kotlin.serialization.json)
-                implementation(libs.kotlin.serialization.core)
-                implementation(libs.kotlin.coroutine.core)
                 implementation(libs.zipline.loader)
                 api(libs.okio.core)
             }
@@ -41,9 +35,6 @@ kotlin {
         val androidMain by getting {
             dependsOn(hostMain)
             dependencies {
-                implementation(libs.kotlin.serialization.json)
-                implementation(libs.kotlin.serialization.core)
-                implementation(libs.kotlin.coroutine.core)
                 implementation(libs.okhttp)
             }
         }

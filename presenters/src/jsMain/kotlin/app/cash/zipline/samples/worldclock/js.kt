@@ -28,6 +28,7 @@ private val zipline by lazy { Zipline.get() }
 @JsExport
 fun main() {
   val worldClockHost = zipline.take<WorldClockHost>("WorldClockHost")
+  console.info("js ini a a a a a  :")
   zipline.bind<WorldClockPresenter>(
     name = "WorldClockPresenter",
     instance = RealWorldClockPresenter(worldClockHost),
@@ -37,6 +38,13 @@ fun main() {
 class RealWorldClockPresenter(
   private val host: WorldClockHost,
 ) : WorldClockPresenter {
+  init {
+    try {
+      host.timeZones()
+    } catch (exception: Exception) {
+      console.error(exception.stackTraceToString())
+    }
+  }
   override fun models(
     events: Flow<WorldClockEvent>,
   ): Flow<WorldClockModel> {
