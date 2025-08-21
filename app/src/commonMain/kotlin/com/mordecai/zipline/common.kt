@@ -18,3 +18,5 @@ package com.mordecai.zipline
 import app.cash.zipline.ZiplineService
 
 interface LogService : ZiplineService { fun log(content: String) }
+
+//interface ReqService : ZiplineService { fun get(url: String) }

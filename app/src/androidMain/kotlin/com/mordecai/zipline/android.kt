@@ -19,6 +19,7 @@ import android.content.Context
 import android.util.Log
 import app.cash.zipline.loader.ManifestVerifier.Companion.NO_SIGNATURE_CHECKS
 import app.cash.zipline.loader.ZiplineLoader
+import com.mordecai.zipline.log.AndroidLogger
 import java.util.concurrent.Executors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.asCoroutineDispatcher
@@ -49,10 +50,5 @@ class AndroidLoggerZL(
   fun close() {
     ziplineExecutorService.shutdown()
   }
-}
 
-class AndroidLogger : LogService {
-  override fun log(content: String) {
-    Log.d("AndroidLogger", content)
-  }
 }

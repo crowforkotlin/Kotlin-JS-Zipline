@@ -23,6 +23,7 @@ kotlin {
         val commonMain by getting {
             dependencies {
                 implementation(libs.zipline)
+                implementation(libs.ktor.client.core)
             }
         }
         val hostMain by creating {
@@ -35,6 +36,7 @@ kotlin {
         val androidMain by getting {
             dependsOn(hostMain)
             dependencies {
+                implementation(libs.ktor.client.okhttp)
                 implementation(libs.okhttp)
             }
         }
@@ -53,6 +55,7 @@ android {
 
 zipline {
     mainFunction.set("com.mordecai.zipline.main")
+    httpServerPort.set(8000)
 }
 tasks.named<ZiplineServeTask>("serveDevelopmentZipline") {
     port

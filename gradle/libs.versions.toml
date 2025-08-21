@@ -12,10 +12,18 @@ androidx-activity-ktx = "1.10.1"
 androidx-lifecycle-ktx= "2.9.2"
 androidx-appcompat= "1.7.1"
 
+# https://github.com/ktorio/ktor
+ktor = "3.2.3"
+
 [libraries]
 zipline = { module = "app.cash.zipline:zipline", version.ref = "zipline"}
 zipline-loader = { module = "app.cash.zipline:zipline-loader", version.ref = "zipline"}
 zipline-profiler = { module = "app.cash.zipline:zipline-profiler", version.ref = "zipline"}
+
+ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
+ktor-client-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor" }
+ktor-client-darwin = { module = "io.ktor:ktor-client-darwin", version.ref = "ktor" }
+ktor-client-js = { module = "io.ktor:ktor-client-js", version = "3.2.0" }
 
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "androidx-core-ktx" }
 androidx-activity-ktx = { module = "androidx.activity:activity-ktx", version.ref = "androidx-activity-ktx" }
